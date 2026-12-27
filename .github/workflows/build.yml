@@ -22,7 +22,7 @@ jobs:
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: '17'
 
       - name: Install dependencies
@@ -30,6 +30,11 @@ jobs:
 
       - name: Expo Prebuild
         run: npx expo prebuild --platform android --non-interactive
+
+      - name: Fix Gradle version
+        run: |
+          sed -i -E 's/gradle-[0-9.]+-(bin|all)/gradle-9.3.1-bin/g' android/gradle/wrapper/gradle-wrapper.properties
+          cat android/gradle/wrapper/gradle-wrapper.properties
 
       - name: Build APK
         run: |
